@@ -1,0 +1,6 @@
+ANPR camera at Gate-01 captured truck plate MH46BG4821 with 96.4% OCR confidence at 08:14 IST.
+CCR portal flagged container MSKU9043217 for manual verification due to mud obscuring the check digit.
+Boom barrier remained closed at In-Gate Lane 3 because trailer plate GJ12AZ7740 mismatched the pre-advised booking.
+Out-Gate CCR reader confirmed ISO code 45G1 on container CMAU4189203 and automatically cleared the exit transaction.
+Operator manually corrected ANPR misread MH46B04821 to MH46BG4821 after inspecting front-camera snapshot.
+Weighbridge sensor recorded 28.4 MT gross weight while Gate-02 OCR logged partial plate detention for supervisor review.

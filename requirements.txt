@@ -1,0 +1,7 @@
+nltk
+spacy
+scikit-learn
+tiktoken
+openai
+python-dotenv
+pydantic
