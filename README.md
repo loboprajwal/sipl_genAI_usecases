@@ -17,10 +17,15 @@ sipl-genai-usecases/
 │   └── token_comparison.py
 ├── day03_llm_api_cli/
 │   └── llm_cli.py
+├── day04_embeddings_similarity/
+│   ├── embeddings_similarity.py
+│   ├── gate_logs.txt
+│   └── image_semantics.py
 └── docs/
     ├── day01_nlp_fundamentals_report.md
     ├── day02_llm_fundamentals_note.md
     ├── day03_llm_api_note.md
+    ├── day04_embeddings_similarity_note.md
     └── product_notes/
         ├── anpr_note.md
         └── ccr_note.md
@@ -89,4 +94,22 @@ python day03_llm_api_cli/llm_cli.py --dry-run "Truck MH-12-AB-4321 held at Gate 
 Live API call (requires valid `OPENAI_API_KEY` in `.env` or environment):
 ```bash
 python day03_llm_api_cli/llm_cli.py "Truck MH-12-AB-4321 held at Gate 2 due to unreadable rear container code."
+```
+
+### Day 4 — Embeddings & Semantic Similarity Search
+Local embeddings (`sentence-transformers`, `all-MiniLM-L6-v2`):
+```bash
+python day04_embeddings_similarity/embeddings_similarity.py
+```
+
+Custom query or OpenAI-compatible API embeddings (`--provider api`):
+```bash
+python day04_embeddings_similarity/embeddings_similarity.py --query "headlight glare obscured license number" --top-k 3
+python day04_embeddings_similarity/embeddings_similarity.py --provider api --query "container check digit unreadable"
+```
+
+Multimodal image semantics with CLIP (image-to-text tagging, text-to-image search, image-to-image similarity):
+```bash
+python day04_embeddings_similarity/image_semantics.py
+python day04_embeddings_similarity/image_semantics.py --image-dir path/to/gate_photos --query "nighttime headlight glare"
 ```

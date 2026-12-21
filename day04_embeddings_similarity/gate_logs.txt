@@ -1,0 +1,10 @@
+ANPR camera at Gate-01 failed to recognize truck plate due to heavy mud covering the front bumper.
+CCR portal flagged container MSKU9043217 for manual verification because rust obscured the ISO check digit.
+Boom barrier stayed locked at In-Gate Lane 3 after trailer plate GJ12AZ7740 mismatched the pre-advised booking.
+Out-Gate CCR reader confirmed ISO code 45G1 on container CMAU4189203 and auto-cleared the exit transaction.
+Weighbridge sensor at Lane 2 reported overload (34.2 MT gross), routing the vehicle to the inspection bay.
+Driver held at Entry Gate 4 because RFID tag battery was dead and manual permit lookup was required.
+Nighttime headlight glare washed out the rear license number on an outbound tanker at Gate-02.
+Operator manually corrected ANPR misread MH46B04821 to MH46BG4821 after reviewing the snapshot.
+Twin-20ft chassis triggered a partial container decode alert when rear box decal was peeling off.
+Network timeout delayed TOS booking sync by 18 seconds, holding Gate-01 barrier momentarily.

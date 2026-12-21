@@ -19,9 +19,15 @@ from dotenv import load_dotenv
 from pydantic import BaseModel, Field, ValidationError
 
 try:
-    from openai import APIError, APITimeoutError, OpenAI, RateLimitError
+    from openai import (
+        APIError,
+        APITimeoutError,
+        AuthenticationError,
+        OpenAI,
+        RateLimitError,
+    )
 except ImportError:  # Allows --dry-run testing before openai is installed
-    APIError = APITimeoutError = OpenAI = RateLimitError = None  # type: ignore[assignment]
+    APIError = APITimeoutError = AuthenticationError = OpenAI = RateLimitError = None  # type: ignore[assignment]
 
 # Configurable pricing constants (USD per 1,000,000 tokens; defaults match gpt-4o-mini)
 INPUT_COST_PER_1M_TOKENS = 0.15
@@ -146,7 +152,14 @@ def call_with_retry(
                     {"role": "user", "content": user_prompt},
                 ],
             )
+        except AuthenticationError as exc:
+            raise RuntimeError(
+                f"Authentication failed (check OPENAI_API_KEY and LLM_BASE_URL): {exc}"
+            ) from exc
         except retryable as exc:
+            status_code = getattr(exc, "status_code", None)
+            if isinstance(status_code, int) and 400 <= status_code < 500 and status_code not in (408, 429):
+                raise RuntimeError(f"Non-retryable API error ({status_code}): {exc}") from exc
             if attempt >= MAX_RETRIES:
                 raise RuntimeError(
                     f"API request failed after {MAX_RETRIES} retries: {exc}"

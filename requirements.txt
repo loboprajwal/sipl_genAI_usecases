@@ -5,3 +5,6 @@ tiktoken
 openai
 python-dotenv
 pydantic
+sentence-transformers
+numpy
+pillow
