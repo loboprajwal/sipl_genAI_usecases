@@ -21,11 +21,17 @@ sipl-genai-usecases/
 │   ├── embeddings_similarity.py
 │   ├── gate_logs.txt
 │   └── image_semantics.py
+├── day05_prompting_eval/
+│   ├── prompt_eval.py
+│   └── test_cases.json
 └── docs/
+    ├── concepts_guide.md
     ├── day01_nlp_fundamentals_report.md
     ├── day02_llm_fundamentals_note.md
     ├── day03_llm_api_note.md
     ├── day04_embeddings_similarity_note.md
+    ├── day05_prompting_eval_note.md
+    ├── usecase_architecture_flow.md
     └── product_notes/
         ├── anpr_note.md
         └── ccr_note.md
@@ -112,4 +118,16 @@ Multimodal image semantics with CLIP (image-to-text tagging, text-to-image searc
 ```bash
 python day04_embeddings_similarity/image_semantics.py
 python day04_embeddings_similarity/image_semantics.py --image-dir path/to/gate_photos --query "nighttime headlight glare"
+```
+
+### Day 5 — Prompting Techniques & Evaluation
+Offline pipeline/validation check (`--dry-run`, no API credits spent):
+```bash
+python day05_prompting_eval/prompt_eval.py --dry-run
+```
+
+Live evaluation comparing `zero_shot`, `few_shot`, and `step_by_step` on `test_cases.json`:
+```bash
+python day05_prompting_eval/prompt_eval.py --strategy all
+python day05_prompting_eval/prompt_eval.py --strategy step_by_step
 ```
